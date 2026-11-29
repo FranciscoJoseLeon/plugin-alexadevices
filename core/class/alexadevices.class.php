@@ -271,13 +271,27 @@ class alexadevices extends eqLogic {
         return $res;
     }
 
+    private static function parseSleepMinutes($raw, $defaultHour) {
+        $val = trim((string)$raw);
+        if ($val === '') {
+            return intval($defaultHour) * 60;
+        }
+        if (preg_match('/^(\d{1,2}):(\d{2})$/', $val, $m)) {
+            $h = max(0, min(23, intval($m[1])));
+            $min = max(0, min(59, intval($m[2])));
+            return $h * 60 + $min;
+        }
+        $h = max(0, min(23, intval($val)));
+        return $h * 60;
+    }
+
     public static function isSleepModeActive() {
         if (config::byKey('sleep_protection_enabled', 'alexadevices', 0) != 1) {
             return false;
         }
-        $start = intval(config::byKey('sleep_start_hour', 'alexadevices', 22));
-        $end = intval(config::byKey('sleep_end_hour', 'alexadevices', 7));
-        $now = intval(date('G'));
+        $start = self::parseSleepMinutes(config::byKey('sleep_start_hour', 'alexadevices', '22:00'), 22);
+        $end = self::parseSleepMinutes(config::byKey('sleep_end_hour', 'alexadevices', '07:00'), 7);
+        $now = intval(date('G')) * 60 + intval(date('i'));
         if ($start == $end) {
             return false;
         }

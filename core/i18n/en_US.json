@@ -50,6 +50,8 @@
         "Blocks spoken announcements (Speak, Whisper, Announcement, SSML) during the night schedule.": "Blocks spoken announcements (Speak, Whisper, Announcement, SSML) during the night schedule.",
         "Start hour (default: 22)": "Start hour (default: 22)",
         "End hour (default: 7)": "End hour (default: 7)",
+        "Start time (default: 22:00)": "Start time (default: 22:00)",
+        "End time (default: 07:00)": "End time (default: 07:00)",
         "Allow whisper during night": "Allow whisper during night",
         "If enabled, the Whisper command still speaks softly during night hours.": "If enabled, the Whisper command still speaks softly during night hours.",
         "Max night volume (0 = disabled)": "Max night volume (0 = disabled)",

@@ -28,6 +28,15 @@ if (!is_array($routinesList)) {
 }
 $routinesUpdatedAt = config::byKey('routines_updated_at', 'alexadevices', '');
 $sleepAllowWhisper = config::byKey('sleep_allow_whisper', 'alexadevices', 1);
+$normalizeTime = function ($val, $fallback) {
+    $v = trim((string)$val);
+    if ($v === '') return $fallback;
+    if (preg_match('/^\d{1,2}$/', $v)) return str_pad($v, 2, '0', STR_PAD_LEFT) . ':00';
+    if (preg_match('/^(\d{1,2}):(\d{2})$/', $v, $m)) return str_pad($m[1], 2, '0', STR_PAD_LEFT) . ':' . $m[2];
+    return $fallback;
+};
+$sleepStartTime = $normalizeTime(config::byKey('sleep_start_hour', 'alexadevices', '22:00'), '22:00');
+$sleepEndTime = $normalizeTime(config::byKey('sleep_end_hour', 'alexadevices', '07:00'), '07:00');
 
 // Pays Amazon : valeur enregistrée, sinon déduite de la langue de Jeedom.
 $current_domain = config::byKey('amazon_domain', 'alexadevices', '');
@@ -136,13 +145,13 @@ cache::set('alexadevices_auth_token', $auth_token, 1800);
             <div class="col-sm-8 help-block">{{Blocks spoken announcements (Speak, Whisper, Announcement, SSML) during the night schedule.}}</div>
         </div>
         <div class="form-group">
-            <label class="col-sm-3 control-label">{{Start hour (default: 22)}}</label>
+            <label class="col-sm-3 control-label">{{Start time (default: 22:00)}}</label>
             <div class="col-sm-2">
-                <input type="number" min="0" max="23" class="configKey form-control" data-l1key="sleep_start_hour" placeholder="22" />
+                <input type="time" class="configKey form-control" data-l1key="sleep_start_hour" value="<?php echo htmlspecialchars($sleepStartTime, ENT_QUOTES, 'UTF-8'); ?>" />
             </div>
-            <label class="col-sm-2 control-label">{{End hour (default: 7)}}</label>
+            <label class="col-sm-2 control-label">{{End time (default: 07:00)}}</label>
             <div class="col-sm-2">
-                <input type="number" min="0" max="23" class="configKey form-control" data-l1key="sleep_end_hour" placeholder="7" />
+                <input type="time" class="configKey form-control" data-l1key="sleep_end_hour" value="<?php echo htmlspecialchars($sleepEndTime, ENT_QUOTES, 'UTF-8'); ?>" />
             </div>
         </div>
         <div class="form-group">

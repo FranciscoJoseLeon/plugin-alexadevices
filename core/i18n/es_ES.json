@@ -50,6 +50,8 @@
         "Blocks spoken announcements (Speak, Whisper, Announcement, SSML) during the night schedule.": "Bloquea los avisos hablados (Hablar, Susurrar, Anuncio, SSML) durante el horario nocturno.",
         "Start hour (default: 22)": "Hora de inicio (22 por defecto)",
         "End hour (default: 7)": "Hora de fin (7 por defecto)",
+        "Start time (default: 22:00)": "Hora de inicio (22:00 por defecto)",
+        "End time (default: 07:00)": "Hora de fin (07:00 por defecto)",
         "Allow whisper during night": "Permitir susurros por la noche",
         "If enabled, the Whisper command still speaks softly during night hours.": "Si está activado, el comando Susurrar seguirá hablando suavemente durante el horario nocturno.",
         "Max night volume (0 = disabled)": "Volumen máximo nocturno (0 = desactivado)",

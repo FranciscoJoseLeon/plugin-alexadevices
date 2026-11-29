@@ -50,6 +50,8 @@
         "Blocks spoken announcements (Speak, Whisper, Announcement, SSML) during the night schedule.": "Bloque les annonces vocales (Parler, Chuchoter, Annonce, SSML) pendant la plage nocturne.",
         "Start hour (default: 22)": "Heure de début (22 par défaut)",
         "End hour (default: 7)": "Heure de fin (7 par défaut)",
+        "Start time (default: 22:00)": "Heure de début (22:00 par défaut)",
+        "End time (default: 07:00)": "Heure de fin (07:00 par défaut)",
         "Allow whisper during night": "Autoriser le chuchotement la nuit",
         "If enabled, the Whisper command still speaks softly during night hours.": "Si activé, la commande Chuchoter continuera à parler doucement la nuit.",
         "Max night volume (0 = disabled)": "Volume maximal nocturne (0 = désactivé)",
