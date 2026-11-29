@@ -1263,6 +1263,84 @@ class alexadevices extends eqLogic {
                 $routineSelectCmd->save();
             }
         }
+        $this->reorderCommands();
+    }
+
+    public function reorderCommands() {
+        $fixedOrder = array(
+            // Info: binary
+            'status' => 1,
+            'dnd_status' => 2,
+            // Info: numeric
+            'volume' => 20,
+            'sensor_temperature' => 21,
+            'sensor_humidity' => 22,
+            'sensor_illuminance' => 23,
+            'sensor_pm25' => 24,
+            'sensor_pm10' => 25,
+            'sensor_voc' => 26,
+            'sensor_co' => 27,
+            'sensor_air_quality' => 28,
+            'sensor_indoor_air_quality' => 29,
+            // Info: string
+            'media_state' => 40,
+            'last_command' => 41,
+            'next_alarm' => 42,
+            'next_timer' => 43,
+            'next_reminder' => 44,
+            // Action
+            'refresh' => 100,
+            'set_volume' => 101,
+            'play' => 102,
+            'pause' => 103,
+            'stop' => 104,
+            'next' => 105,
+            'previous' => 106,
+            'speak' => 110,
+            'whisper' => 111,
+            'announcement' => 112,
+            'text_command' => 113,
+            'dnd_on' => 120,
+            'dnd_off' => 121,
+            'music' => 130,
+            'sound' => 131,
+            'info_skill' => 132,
+            'routine' => 133,
+            'routine_select' => 134,
+            'restart' => 140,
+        );
+
+        $sensorBinNext = 10;
+        $sensorNumNext = 30;
+        $sensorStrNext = 45;
+        $otherInfoNext = 80;
+        $otherActionNext = 180;
+
+        foreach ($this->getCmd() as $cmd) {
+            $lid = $cmd->getLogicalId();
+            if (isset($fixedOrder[$lid])) {
+                $targetOrder = $fixedOrder[$lid];
+            } elseif ($cmd->getType() === 'info') {
+                if (strpos($lid, 'sensor_') === 0) {
+                    if ($cmd->getSubType() === 'binary') {
+                        $targetOrder = $sensorBinNext++;
+                    } elseif ($cmd->getSubType() === 'numeric') {
+                        $targetOrder = $sensorNumNext++;
+                    } else {
+                        $targetOrder = $sensorStrNext++;
+                    }
+                } else {
+                    $targetOrder = $otherInfoNext++;
+                }
+            } else {
+                $targetOrder = $otherActionNext++;
+            }
+
+            if (intval($cmd->getOrder()) !== $targetOrder) {
+                $cmd->setOrder($targetOrder);
+                $cmd->save();
+            }
+        }
     }
 
     private function getOrCreateCmd($logicalId, $type, $subType, $name, $isVisible = true, $template = null) {
@@ -1356,6 +1434,7 @@ class alexadevices extends eqLogic {
                     $cmd->setGeneric_type($meta['generic']);
                 }
                 $cmd->save();
+                $this->reorderCommands();
             } else {
                 $currentUnit = $cmd->getUnite();
                 if (stripos($currentUnit, 'MicroGrams') !== false || stripos($currentUnit, 'ug/m3') !== false) {
