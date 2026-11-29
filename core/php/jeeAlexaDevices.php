@@ -26,7 +26,7 @@ if (!is_array($data)) {
 }
 
 $expectedToken = config::byKey('daemon_token', 'alexadevices');
-if (!empty($expectedToken) && (!isset($data['token']) || $data['token'] !== $expectedToken)) {
+if (empty($expectedToken) || !isset($data['token']) || !hash_equals((string)$expectedToken, (string)$data['token'])) {
     http_response_code(403);
     echo json_encode(array('error' => 'Invalid token'));
     exit;

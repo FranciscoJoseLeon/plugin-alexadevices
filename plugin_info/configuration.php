@@ -393,7 +393,13 @@ cache::set('alexadevices_auth_token', $auth_token, 1800);
     });
 
     $('#btn_generate_token').on('click', function () {
-        var token = Math.random().toString(36).substring(2, 15) + Math.random().toString(36).substring(2, 15);
+        var bytes = new Uint8Array(16);
+        if (window.crypto && window.crypto.getRandomValues) {
+            window.crypto.getRandomValues(bytes);
+        } else {
+            for (var i = 0; i < bytes.length; i++) { bytes[i] = Math.floor(Math.random() * 256); }
+        }
+        var token = Array.prototype.map.call(bytes, function (b) { return ('0' + b.toString(16)).slice(-2); }).join('');
         $('.configKey[data-l1key=daemon_token]').val(token);
     });
 

@@ -117,7 +117,8 @@ class alexadevices extends eqLogic {
         $pid_file = jeedom::getTmpFolder('alexadevices') . '/daemon.pid';
         $full_cmd = $cmd . ' >> ' . $log_file . ' 2>&1 & echo $! > ' . $pid_file;
 
-        log::add('alexadevices', 'info', 'Starting Alexa Devices daemon: ' . $full_cmd);
+        $safe_cmd = preg_replace('/--token\s+\S+/', "--token '***'", $full_cmd);
+        log::add('alexadevices', 'info', 'Starting Alexa Devices daemon: ' . $safe_cmd);
         exec($full_cmd);
 
         $i = 0;

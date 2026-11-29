@@ -640,6 +640,17 @@ class AlexaDaemon:
                     "domain": domain,
                     "login_data": login_result,
                 }, f, indent=2)
+            try:
+                os.chmod(self.session_file, 0o600)
+            except Exception:
+                pass
+
+            temp_file = self.storage_dir / "proxy_auth_temp.json"
+            if temp_file.exists():
+                try:
+                    temp_file.unlink()
+                except Exception:
+                    pass
 
             LOGGER.info("¡Autenticación OAuth exitosa para %s (%s)!", user_name, site)
 
@@ -733,6 +744,10 @@ class AlexaDaemon:
                     "language": language,
                     "client_id": client_id,
                 }, f)
+            try:
+                os.chmod(temp_file, 0o600)
+            except Exception:
+                pass
         except Exception as err:
             LOGGER.warning("Error guardando proxy_auth_temp.json: %s", err)
 
